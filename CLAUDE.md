@@ -36,7 +36,9 @@ install`) change a live host. Run them only when asked.
 - **Skill names come from the directory names** under `plugin/skills/`, and `__init__.py`
   refers to `notes-vault` and `qmd-search` by name. Renaming a directory means updating it.
   The skills must also work by hand, unnamespaced (README section 2b).
+- **The skills are not templated**, so they must not name `/notes` or `Hermes` as fixed
+  paths: they refer to the path the prompt gives and mention the defaults only as a fallback.
 - **`vault/Hermes/_index.md` is SilverBullet v2 Space Lua**, and hard-codes the default
-  `Hermes` agent folder. Its first version was not valid Space Lua; the comment at the top
+  `Hermes` agent folder (the README's dashboard step says to replace it). Its first version was not valid Space Lua; the comment at the top
   records the rules (`index.subPages()` selects by folder, `==` for equality, `some(...)` for
   empty results).

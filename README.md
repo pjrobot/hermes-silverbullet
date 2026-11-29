@@ -88,7 +88,9 @@ Then:
   [`host/hermes-config.snippet.yaml`](host/hermes-config.snippet.yaml) into
   Hermes' `config.yaml`. On the default `local` backend you can skip it.
 - **Dashboard (optional):** copy [`vault/Hermes/_index.md`](vault/Hermes/_index.md)
-  into the space.
+  into the space. Its queries name the `Hermes` folder; if you set a different
+  `agent_folder`, copy it into that folder and replace `"Hermes"` in all four
+  queries, or the dashboard stays empty.
 - **Search (optional):** see [Search](#search-is-a-fallback-and-it-is-local).
 
 ### 2a. Hermes: the plugin

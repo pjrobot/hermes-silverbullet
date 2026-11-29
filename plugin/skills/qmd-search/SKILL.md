@@ -13,7 +13,7 @@ metadata:
 
 # qmd Search
 
-The `qmd` MCP server is a local search engine over the markdown in `/notes` (and anything else its `index.yml` lists). Tools: `status`, `query`, `get`, `multi_get`.
+The `qmd` MCP server is a local search engine over the markdown in the notes vault (the path your system prompt gives, `/notes` by default) and anything else its `index.yml` lists. Tools: `status`, `query`, `get`, `multi_get`.
 
 ## When to Use
 
@@ -37,7 +37,7 @@ Don't use it to change anything (it is read-only), for minutes-old content (the 
    - `{"query":"..."}` — auto-expanded and fused, so the broadest recall, but the expansion runs a small LLM first: on CPU, expect it to be much slower than `lex`/`vec`.
    - `query` and `searches` are mutually exclusive.
 3. **Read the hit** with `get` (`file`, `fromLine`, `maxLines`) or `read_file`. Cite content, not snippets.
-4. **An empty result is an index signal, not absence.** Read `/notes` directly before concluding something doesn't exist.
+4. **An empty result is an index signal, not absence.** Read the vault directly before concluding something doesn't exist.
 
 ## Pitfalls
 
