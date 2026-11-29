@@ -6,7 +6,10 @@ for families of notes a scheduled job writes.
 
 <!-- Space Lua, SilverBullet v2: index.subPages() selects by folder
 (index.pages() filters by TAG), equality is ==, and an empty result is still a
-table, so fallbacks need some(...) or "...". -->
+table, so fallbacks need some(...) or "...".
+Every query below names the agent folder, "Hermes". If the plugin's
+agent_folder setting is different, put this page in that folder and replace
+all four. -->
 
 ## Recent notes
 

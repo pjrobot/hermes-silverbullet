@@ -1,6 +1,6 @@
 ---
 name: notes-vault
-description: "Edit the user's SilverBullet vault at /notes, rendered live."
+description: "Edit the user's SilverBullet vault, rendered live."
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -14,13 +14,15 @@ metadata:
 
 # Notes Vault (SilverBullet)
 
-The user's knowledge base lives in a SilverBullet vault at `/notes` — plain markdown, one file per page, rendered live in their browser as you edit. This skill governs how to read, extend, and safely change those notes. It is a shared workspace, not scratch space.
+The user's knowledge base lives in a SilverBullet vault — plain markdown, one file per page, rendered live in their browser as you edit. This skill governs how to read, extend, and safely change those notes. It is a shared workspace, not scratch space.
+
+**Where it is:** the vault path and your own folder inside it are the ones your system prompt gives. If it gives none, they are `/notes` and `Hermes/`. Below, "the vault" means that path.
 
 ## When to Use
 
-- Any request to write, append, edit, organise, or create notes in `/notes`
+- Any request to write, append, edit, organise, or create notes in the vault
 - Recording durable reference material (project context, decisions, conventions)
-- The user mentions "my notes", "a note", "/notes", or SilverBullet
+- The user mentions "my notes", "a note", the vault path, or SilverBullet
 - Reading back or verifying a note that was just written
 
 Don't use for ephemeral session recall — that belongs in memory, not the vault.
