@@ -1,6 +1,6 @@
 # Upstream ships no image. Thin on purpose: models, config and the SQLite
 # index all live on mounts, so a rebuild loses nothing.
-FROM node:22-bookworm
+FROM node:26-bookworm
 
 ARG QMD_VERSION=2.8.3
 RUN npm install -g @tobilu/qmd@${QMD_VERSION} && npm cache clean --force
