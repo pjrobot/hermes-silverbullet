@@ -40,8 +40,8 @@ flowchart LR
 
 ## Install
 
-This assumes you already run Hermes Agent in Docker, with a model provider
-configured. Two parts follow: the **host** (mount the space, get ownership and
+This assumes you already run Hermes Agent 0.21.6 or newer in Docker, with a
+model provider configured. Two parts follow: the **host** (mount the space, get ownership and
 history right), then the **agent side** — the Hermes plugin, or the same files
 by hand for other agents.
 
@@ -135,6 +135,31 @@ The same files work by hand: paste [`plugin/prompt.md`](plugin/prompt.md) into
 your agent's persona or system prompt with the placeholders filled in, and give
 it the [`plugin/skills/`](plugin/skills/) directory. They are standard `SKILL.md` files. Without
 the plugin they are unnamespaced, so the prompt should say `notes-vault`.
+
+## What the plugin does, and what it can reach
+
+What `hermes plugins install` adds, so you can judge it before installing:
+
+- **No network calls, shell commands, background processes or credentials.**
+  The plugin's code reads its own `prompt.md` and `skills/` when Hermes loads
+  it, and does nothing else. It registers no tools, hooks or middleware and
+  reads no environment variables. Nothing is sent anywhere.
+- **It tells the agent to write without being asked.** The always-on prompt
+  section has the agent capture durable knowledge into the vault on its own
+  initiative, and always say in the chat what it wrote and where.
+- **The agent can edit any page in the vault.** It writes with Hermes' own file
+  tools, under whatever limits your Hermes setup puts on them. Its own folder
+  is a convention, not a boundary (see [the design notes](#its-own-folder-for-tidiness-rather-than-permission)),
+  and if you mount the whole space it can also read SilverBullet's
+  `.silverbullet.auth.json` signing key (see [Gotchas](#gotchas)).
+- **What it reads goes to your model provider.** Note contents the agent opens
+  enter the session context, like any other file it reads.
+- **Search is off by default.** With `search_enabled: true` the agent queries a
+  `qmd` MCP server that you run and configure yourself. The plugin does not
+  start or configure it.
+- **The host side is not part of the plugin.** [`host/`](host/) holds scripts
+  that use `sudo`, systemd and Docker to mount the space and snapshot it. The
+  install never runs them; you run them by hand in step 1.
 
 ## Why SilverBullet
 

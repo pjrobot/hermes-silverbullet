@@ -2,6 +2,8 @@ name: silverbullet
 version: 0.1.0
 manifest_version: 2
 api_version: 1
+# register_system_prompt_section first shipped in a stable release in 0.21.6.
+requires_hermes: ">=0.21.6"
 description: >-
   Use a SilverBullet space as the agent's shared knowledge base: an always-on
   prompt section that has the agent capture durable knowledge into the vault,
