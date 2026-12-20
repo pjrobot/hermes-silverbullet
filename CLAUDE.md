@@ -25,9 +25,13 @@ install`) change a live host. Run them only when asked.
 - **`plugin/` must stay self-contained.** It is installed as `.../plugin`, not the whole repo,
   because Hermes' install scanner read `host/` (sudo, systemd) and blocked the install as
   privilege escalation. Host-side files go in `host/`.
-- **Each setting is defined in three places**: `config_schema` in `plugin/plugin.yaml`, the
-  `get_config` defaults in `plugin/__init__.py`, and the settings block in README.md. Change
-  all three together.
+- **Each setting is defined in four places**: `config_schema` in `plugin/plugin.yaml`, the
+  `get_config` defaults in `plugin/__init__.py`, and the settings blocks in README.md and
+  plugin/README.md. Change all four together.
+- **`plugin/README.md` is the Hermes Marketplace page.** The plugin catalog entry sets
+  `subdir: plugin`, so the Marketplace renders that README at the pinned commit, not the
+  root one. Keep it about using the plugin; link to the root README by absolute GitHub
+  URL (raw HTML is dropped and links resolve inside the pinned tree).
 - **`register()` must pass the capability probe** that `hermes plugins validate` and
   plugin-catalog CI run. The probe calls it with a stand-in context that has only the public
   `register_*` and `get_config` surface, so don't read undocumented context attributes such
