@@ -22,9 +22,15 @@ _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 # log warning to show for it. The rendered text is ~1,000 characters today.
 _MAX_CHARS = 2000
 
+# The manifest name is the skills' namespace. Read it from plugin.yaml rather
+# than from the context: Hermes does not document a manifest attribute on it,
+# and the capability probe that `hermes plugins validate` (and plugin-catalog
+# CI) runs passes register() a stand-in context without one.
+_NAME = yaml.safe_load((_DIR / "plugin.yaml").read_text())["name"]
+
 
 def _render(ctx) -> str:
-    namespace = ctx.manifest.name
+    namespace = _NAME
     template = Template(_COMMENT.sub("", (_DIR / "prompt.md").read_text()).strip())
     text = template.substitute(
         owner=ctx.get_config("owner_name", "the user"),
@@ -58,4 +64,4 @@ def register(ctx):
     # config.yaml, so a settings change applies on the next /new -- no
     # gateway restart.
     ctx.register_system_prompt_section(
-        f"{ctx.manifest.name}.vault", lambda _session: _render(ctx), max_chars=_MAX_CHARS)
+        f"{_NAME}.vault", lambda _session: _render(ctx), max_chars=_MAX_CHARS)

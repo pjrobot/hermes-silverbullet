@@ -28,6 +28,10 @@ install`) change a live host. Run them only when asked.
 - **Each setting is defined in three places**: `config_schema` in `plugin/plugin.yaml`, the
   `get_config` defaults in `plugin/__init__.py`, and the settings block in README.md. Change
   all three together.
+- **`register()` must pass the capability probe** that `hermes plugins validate` and
+  plugin-catalog CI run. The probe calls it with a stand-in context that has only the public
+  `register_*` and `get_config` surface, so don't read undocumented context attributes such
+  as `ctx.manifest`. The plugin's own name comes from `plugin.yaml` (`_NAME`).
 - **`plugin/prompt.md` is a `string.Template`.** `_render` fills `${owner}`, `${notes_path}`,
   `${agent_folder}` and `${notes_skill}` with `substitute`, so a new placeholder needs a value
   there and a literal `$` must be written `$$`. HTML comments are stripped before rendering.
