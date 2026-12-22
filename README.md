@@ -1,4 +1,15 @@
-# hermes-silverbullet
+<p align="center">
+  <img src="assets/icon.png" width="160" alt="">
+</p>
+
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"
+            srcset="assets/title-dark.svg">
+    <img src="assets/title-light.svg"
+         height="48" alt="hermes-silverbullet">
+  </picture>
+</h1>
 
 Give [Hermes Agent](https://github.com/NousResearch/hermes-agent) a shared,
 human-readable knowledge base: a [SilverBullet](https://silverbullet.md) space
