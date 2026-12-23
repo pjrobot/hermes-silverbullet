@@ -2,7 +2,7 @@
 name: notes-vault
 description: "Edit the user's SilverBullet vault, rendered live."
 version: 1.0.0
-author: Hermes Agent
+author: Peter Ramsay
 license: MIT
 platforms: [linux, macos, windows]
 metadata:

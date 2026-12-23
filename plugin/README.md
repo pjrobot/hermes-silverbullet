@@ -17,9 +17,9 @@ measurement.
   what it wrote and where. It has to be always on: capture matters most in
   sessions where notes are not the topic, which is when an on-demand skill
   would never load.
-- **Two skills.** `silverbullet:notes-vault` covers how to write notes
+- **Two skills.** `hermes-silverbullet:notes-vault` covers how to write notes
   (frontmatter, links, adding to an existing page rather than starting a
-  parallel one). `silverbullet:qmd-search` covers optional search through a
+  parallel one). `hermes-silverbullet:qmd-search` covers optional search through a
   [qmd](https://github.com/tobi/qmd) MCP server.
 
 It registers no tools, hooks or middleware.
@@ -48,7 +48,7 @@ defaults, in Hermes' `config.yaml`:
 ```yaml
 plugins:
   entries:
-    silverbullet:
+    hermes-silverbullet:
       settings:
         owner_name: Alex          # default "the user"
         notes_path: /notes        # where the agent sees the space

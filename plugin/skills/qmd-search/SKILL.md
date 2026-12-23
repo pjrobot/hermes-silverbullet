@@ -2,7 +2,7 @@
 name: qmd-search
 description: "Fallback semantic search over the notes vault via the qmd MCP server — file tools are primary; always rerank: false on CPU."
 version: 1.0.0
-author: Hermes Agent
+author: Peter Ramsay
 license: MIT
 metadata:
   hermes:

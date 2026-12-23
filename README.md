@@ -121,7 +121,7 @@ defaults, in Hermes' `config.yaml` (with the compose layout,
 ```yaml
 plugins:
   entries:
-    silverbullet:
+    hermes-silverbullet:
       settings:
         owner_name: Alex          # default "the user"
         notes_path: /notes        # where the agent sees the space
@@ -136,7 +136,7 @@ from the next new session (`/new`). The plugin adds:
   has to be always on rather than a skill: "capture knowledge without being
   asked" must apply in sessions where notes are not the topic, which is when
   an on-demand skill would never load.
-- **Two skills**, `silverbullet:notes-vault` and `silverbullet:qmd-search`.
+- **Two skills**, `hermes-silverbullet:notes-vault` and `hermes-silverbullet:qmd-search`.
   Plugin skills are not listed in the agent's skill index, so the prompt
   section names the one to load before writing.
 
