@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from string import Template
 
-import yaml
+from hermes_yaml import safe_load
 
 _DIR = Path(__file__).parent
 _COMMENT = re.compile(r"<!--.*?-->\s*", re.S)
@@ -26,12 +26,12 @@ _MAX_CHARS = 2000
 # than from the context: Hermes does not document a manifest attribute on it,
 # and the capability probe that `hermes plugins validate` (and plugin-catalog
 # CI) runs passes register() a stand-in context without one.
-_NAME = yaml.safe_load((_DIR / "plugin.yaml").read_text())["name"]
+_NAME = safe_load((_DIR / "plugin.yaml").read_text(encoding="utf-8"))["name"]
 
 
 def _render(ctx) -> str:
     namespace = _NAME
-    template = Template(_COMMENT.sub("", (_DIR / "prompt.md").read_text()).strip())
+    template = Template(_COMMENT.sub("", (_DIR / "prompt.md").read_text(encoding="utf-8")).strip())
     text = template.substitute(
         owner=ctx.get_config("owner_name", "the user"),
         notes_path=ctx.get_config("notes_path", "/notes").rstrip("/"),
@@ -47,8 +47,8 @@ def _render(ctx) -> str:
 
 
 def _frontmatter(skill_md: Path) -> dict:
-    match = _FRONTMATTER.match(skill_md.read_text())
-    return (yaml.safe_load(match.group(1)) or {}) if match else {}
+    match = _FRONTMATTER.match(skill_md.read_text(encoding="utf-8"))
+    return (safe_load(match.group(1)) or {}) if match else {}
 
 
 def register(ctx):
